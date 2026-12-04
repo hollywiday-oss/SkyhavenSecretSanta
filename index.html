@@ -2,131 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#391821">
-  <meta name="description" content="Friendsgiving Around the World edition: Civilization VI registration, international potluck, beginner resources, and optional Pompeii costumes.">
-  <title>Friendsgiving- Around the World edition! Civ 6</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="supabase-config.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171417">
+  <title>Secret Santa signup</title>
+  <style>
+    :root{color-scheme:dark;--green:#eee5ee;--ink:#f4edf4;--muted:#bdb2c0;--line:#443a46;--paper:#211c23;--cream:#171417;--red:#bd5364;--pink:#d98bab;--blue:#765477}
+    *{box-sizing:border-box}html{background:var(--cream);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#171217c9,#171217d9),url("background.png") center center/auto 100vh no-repeat;opacity:1;pointer-events:none}
+    .top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff20;background:#171417e8;color:var(--green);font-size:13px;font-weight:650;letter-spacing:.02em}.top span:last-child{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
+    main{width:min(100% - 32px,480px);margin:0 auto;padding:34px 0 46px}.intro{margin:0 0 23px}.intro h1{font:700 30px/1.15 "Avenir Next","Segoe UI",sans-serif;letter-spacing:-.035em;color:var(--green);margin:0 0 8px}.intro p{font-size:14px;color:#64718a;margin:0;max-width:400px}
+    .card{background:#ffffffed;border:1px solid #e4e6ed;border-radius:14px;padding:23px 20px;box-shadow:0 12px 36px #27395714;backdrop-filter:blur(5px)}.progress-head{display:flex;justify-content:space-between;align-items:center;color:#778397;font-size:12px;margin-bottom:9px}.progress-head b{color:var(--green);font-weight:650}.track{height:4px;border-radius:99px;background:#e7eaf0;overflow:hidden;margin-bottom:25px}.bar{height:100%;width:20%;background:var(--pink);transition:width .25s ease}
+    .step{display:none;min-height:207px}.step.active{display:block;animation:show .2s ease}@keyframes show{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}h2{font:700 23px/1.2 "Avenir Next","Segoe UI",sans-serif;color:var(--green);margin:0 0 6px;letter-spacing:-.035em}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}.field-label{display:block;font-weight:620;font-size:14px;margin:21px 0 8px;color:#394b68}.optional{color:#8b95a7;font-weight:400;font-size:12px}.input,textarea{width:100%;border:1px solid #d9deea;background:#fff;border-radius:8px;padding:14px 13px;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline:none}textarea{min-height:105px;resize:vertical;line-height:1.45}.input:focus,textarea:focus{border-color:#7896c0;box-shadow:0 0 0 3px #5478a81c}.input::placeholder,textarea::placeholder{color:#a0a8b6}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.chip{position:relative}.chip input{position:absolute;opacity:0;width:1px;height:1px}.chip label{display:block;border:1px solid #dfe3eb;border-radius:99px;padding:9px 12px;color:#56647a;font-size:13px;cursor:pointer;user-select:none}.chip input:checked+label{background:#f8eaf0;border-color:var(--pink);color:#9f526e}.chip input:focus-visible+label{outline:2px solid #7896c0;outline-offset:2px}
+    .nav{display:flex;gap:10px;margin-top:18px}.nav button{height:49px;border-radius:8px;font-size:15px;font-weight:650;cursor:pointer}.back{width:90px;border:1px solid var(--line);background:#fff;color:#52617a}.next{flex:1;border:0;background:var(--blue);color:white}.next:active{background:#3d5c8a;transform:scale(.99)}.footnote{text-align:center;color:#929bad;font-size:11px;margin:14px 0 0}
+    .done{display:none;position:relative;overflow:hidden;text-align:center;min-height:330px;padding:43px 20px 32px}.done.show{display:block}.done h2{font-size:29px;margin:8px 0}.done p{color:#63718a;font-size:14px;margin:8px auto;max-width:300px}.check{width:46px;height:46px;border-radius:50%;background:#f8eaf0;color:var(--red);display:grid;place-items:center;font-size:22px;margin:0 auto 15px}.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}.flake{position:absolute;top:-20px;color:#9fb9d9;text-shadow:0 1px 5px #fff;font-size:var(--size);opacity:0;animation:fall var(--speed) linear var(--delay) infinite}@keyframes fall{0%{transform:translate3d(0,-15px,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.7}100%{transform:translate3d(var(--drift),360px,0) rotate(230deg);opacity:0}}
+    .ideas{margin:35px 0 0;padding:18px 2px 0;border-top:1px solid #e1e4ec}.ideas h2{font:650 18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 4px}.ideas p{font-size:12px;color:var(--muted);margin:0 0 13px}.idea-form{display:flex;gap:8px}.idea-form input{min-width:0;flex:1;border:1px solid #d9deea;background:#ffffffed;border-radius:8px;padding:12px;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.idea-form button{border:0;border-radius:8px;background:#f8eaf0;color:#9f526e;font-size:13px;font-weight:650;padding:0 14px}.idea-list{list-style:none;padding:0;margin:12px 0}.idea-list li{padding:9px 2px;border-bottom:1px solid #e2e5ec;font-size:13px;color:#52617a}.empty{font-size:12px!important;margin:11px 0!important;color:#939cad!important}.privacy{font-size:10px!important;margin-top:12px!important}
+    .intro p{color:#d8e0ed}.card{background:#172236f2;border-color:#ffffff25;box-shadow:0 12px 36px #050a14aa}.progress-head{color:#b5bfd0}.track{background:#39445a}.field-label{color:#dce6f5}.optional{color:#a9b3c5}.input,textarea{background:#101a2b;border-color:#46536b;color:#f3f5fa;caret-color:var(--pink)}.input:focus,textarea:focus{border-color:#829fd3;box-shadow:0 0 0 3px #718fca2e}.input::placeholder,textarea::placeholder{color:#9ba7ba}.chip label{border-color:#4a566c;color:#d0d8e6}.chip input:checked+label{background:#56364a;border-color:var(--pink);color:#ffd7e4}.back{background:#202c41;border-color:#4a566c;color:#dce4f1}.next{background:var(--blue)}.next:active{background:#5977b0}.footnote{color:#aab5c7}.done p{color:#d2dbea}.check{background:#56364a;color:#ff9aad}.flake{color:#e6f2ff}.ideas{border-color:#ffffff30}.ideas h2{color:#edf2fa}.ideas p{color:#bbc5d4}.idea-form input{background:#101a2b;border-color:#46536b;color:#f3f5fa}.idea-form input::placeholder{color:#9ba7ba}.idea-form button{background:#56364a;color:#ffd7e4}.idea-list li{border-color:#ffffff20;color:#d0d9e8}.empty{color:#aab5c7!important}.privacy{color:#9ca8ba!important}.artist-credit{margin:0 auto;padding:0 16px 26px;text-align:center;color:#adb7c8;font-size:11px}.artist-credit a{color:#f09ab3;text-decoration:underline;text-underline-offset:2px}
+    @media(min-width:700px){main{padding-top:48px}.card{padding:29px 30px}.step{min-height:220px}.done{min-height:350px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+  <style>
+    .intro p{color:#ded4e1}.signup-count{color:#f0a0b4!important;font-size:13px!important;font-weight:650;margin-top:9px!important}.count-note{font-size:10px!important;color:#b0a5b5!important;margin-top:2px!important}.card{background:#211c23f5;border-color:#ffffff28}.progress-head{color:#d2c8d5}.track{background:#443a46}.field-label{color:#f0e6ef}.optional{color:#bdb0c1}.input,textarea{background:#19161b;border-color:#504550;color:#f6eff7;caret-color:var(--pink)}.input:focus,textarea:focus{border-color:#b68db8;box-shadow:0 0 0 3px #76547740}.input::placeholder,textarea::placeholder{color:#a99cab}.chip label{border-color:#504550;color:#e1d7e4}.chip input:checked+label{background:#553b54;border-color:var(--pink);color:#ffdce8}.back{background:#302833;border-color:#514653;color:#e9e0eb}.next{background:#765477}.next:active{background:#624465}.done p{color:#e0d7e3}.ideas{border-color:#ffffff30}.ideas h2{color:#f3eaf4}.ideas p{color:#c9bdcc}.idea-form input{background:#19161b;border-color:#504550;color:#f6eff7}.idea-form input::placeholder{color:#a99cab}.idea-form button{background:#553b54;color:#ffdce8}.idea-list li{border-color:#ffffff20;color:#e1d7e4}.empty{color:#bdb2c0!important}.privacy{color:#b0a5b5!important}.budget-note{border-left:3px solid var(--red);background:#35232b;padding:13px 14px;border-radius:0 8px 8px 0;color:#f0dfe6;font-size:14px;margin:18px 0}.budget-note strong{color:#ff9aaa}.agreement{display:flex;gap:11px;align-items:flex-start;margin-top:19px;color:#eee5ef;font-size:13px;line-height:1.45;cursor:pointer}.agreement input{width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:var(--pink)}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>.save-error{font-size:12px;color:#ff9aaa;min-height:1.4em;text-align:center;margin:8px 0 0}</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" aria-label="Friendsgiving"><span class="brand-mark">✳</span><span>FRIENDSGIVING <span class="brand-muted">· CIV 6</span></span></div>
-  </header>
-
+  <header class="top"><span>SECRET SANTA</span><span>Party · Dec 11</span></header>
   <main>
-    <section class="hero" id="home">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="dot"></span> FRIENDSGIVING · AROUND THE WORLD EDITION</p>
-        <h1>Friendsgiving-<br><em>Around the World</em><br><span class="hero-title-tail">edition! Civ 6</span></h1>
-        <p class="hero-copy">Civilization VI, an international potluck, and an optional Pompeii costume theme.</p>
-      </div>
-      <div class="hero-art" aria-label="Friendsgiving party decorations with stone walls, candlelight, and Roman-inspired details">
-        <img class="hero-photo" src="images/party-arch.png" alt="Stone arch and candlelight at the Friendsgiving party">
-        <div class="sun"></div><div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div>
-        <div class="map-land land-a"></div><div class="map-land land-b"></div><div class="map-land land-c"></div>
-        <div class="map-pin pin-a">✳</div><div class="map-pin pin-b">✳</div><div class="map-pin pin-c">✳</div>
-      </div>
-    </section>
-
-    <section class="main-gallery" aria-label="Friendsgiving party photos">
-      <img src="images/statue.png" alt="Classical statue framed by a stone arch">
-      <img src="images/drapery.png" alt="Pink and purple fabric draped across the ceiling">
-      <img src="images/shrine.png" alt="Candlelit display against a stone wall">
-      <img src="images/goblets.png" alt="Goblets arranged on a shelf">
-      <img src="images/feast.png" alt="Pumpkin and flowers beside a stone wall">
-    </section>
-
-    <section class="signup section-wrap" id="signup">
-      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">EVENT</p><h2>Sign up<br><em>for the party</em></h2></div><p>Use the tabs to register, review Civilization VI resources, or view the optional costume theme. Sign-ups are shared across devices.</p></div>
-      <p class="sync-status" id="sync-status" aria-live="polite">Connecting to shared sign-ups…</p>
-      <div class="tabs" role="tablist" aria-label="Friendsgiving pages">
-        <button class="tab active" id="tab-civ" role="tab" aria-selected="true" aria-controls="panel-civ" data-tab="civ"><span>🏛️</span> Civ VI</button>
-        <button class="tab" id="tab-food" role="tab" aria-selected="false" aria-controls="panel-food" data-tab="food"><span>🍲</span> Potluck</button>
-        <button class="tab" id="tab-resources" role="tab" aria-selected="false" aria-controls="panel-resources" data-tab="resources"><span>📖</span> Learn Civ</button>
-        <button class="tab" id="tab-costume" role="tab" aria-selected="false" aria-controls="panel-costume" data-tab="costume"><span>🌋</span> Pompeii</button>
-      </div>
-      <div class="panel" id="panel-civ" role="tabpanel" aria-labelledby="tab-civ">
-        <div class="panel-title"><div><p class="eyebrow dark-eyebrow">CIVILIZATION VI</p><h3>Player registration</h3></div><span class="panel-icon">♟</span></div>
-        <form id="civ-form">
-          <label class="field-label" for="civ-name">Name</label><input id="civ-name" name="name" placeholder="Enter your name" autocomplete="name" required maxlength="36">
-          <fieldset class="choice-group"><legend>Attendance</legend>
-            <label class="choice-card"><input type="radio" name="attendance" value="watch" checked><span class="choice-emoji">👀</span><span><strong>Watching</strong><small>Attend without playing.</small></span><span class="radio-mark"></span></label>
-            <label class="choice-card"><input type="radio" name="attendance" value="play"><span class="choice-emoji">🎮</span><span><strong>Playing</strong><small>Register to play Civilization VI.</small></span><span class="radio-mark"></span></label>
-          </fieldset>
-          <div id="player-options" class="conditional" hidden>
-            <fieldset class="choice-group"><legend>Game and equipment</legend>
-              <label class="choice-card"><input type="radio" name="setup" value="own" checked><span class="choice-emoji">💻</span><span><strong>I have the game and equipment</strong><small>My setup can be used for a team.</small></span><span class="radio-mark"></span></label>
-              <label class="choice-card"><input type="radio" name="setup" value="join"><span class="choice-emoji">🤝</span><span><strong>I need a team</strong><small>Pair me with a player who has a setup.</small></span><span class="radio-mark"></span></label>
-            </fieldset>
-            <fieldset class="choice-group" id="team-options"><legend>Team preference</legend>
-              <label class="choice-card"><input type="radio" name="teamMode" value="solo"><span class="choice-emoji">🧭</span><span><strong>Solo</strong><small>Use my setup without additional teammates.</small></span><span class="radio-mark"></span></label>
-              <label class="choice-card"><input type="radio" name="teamMode" value="open" checked><span class="choice-emoji">🧑‍🤝‍🧑</span><span><strong>Open to teammates</strong><small>Pair me with a player looking for a team.</small></span><span class="radio-mark"></span></label>
-            </fieldset>
-          </div>
-          <button class="button button-dark submit-button" type="submit">Save registration <span aria-hidden="true">→</span></button>
-          <p class="form-message" id="civ-message" aria-live="polite"></p>
+    <div class="intro"><h1>Join the exchange</h1><p>Please complete a few quick steps to sign up for the exchange. Your match arrives Saturday, Dec 5 at 8:00 pm ET.</p><p class="signup-count" id="signup-count">0 signups so far</p><p class="count-note">Preview count is stored in this browser only.</p></div>
+    <div class="lookup-link-wrap"><button type="button" id="open-lookup" class="lookup-link">Already signed up? Look up your match</button></div>
+    <section class="card" id="signup-card" aria-label="Secret Santa registration">
+      <div id="wizard">
+        <div class="progress-head"><b id="step-name">Your name</b><span id="step-count">1 of 6</span></div><div class="track" role="progressbar" aria-label="Signup progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><div class="bar" id="progress"></div></div>
+        <form id="signup-form" novalidate>
+          <div class="step active" data-title="Your name"><h2>What should we call you?</h2><p class="sub">Use the name your Secret Santa will recognize.</p><label class="field-label" for="name">Name</label><input class="input" id="name" name="name" autocomplete="name" placeholder="Your name" maxlength="80" required></div>
+          <div class="step" data-title="Holiday tradition"><h2>Favorite holiday tradition?</h2><p class="sub">A favorite activity, ritual, or seasonal thing.</p><textarea id="tradition" maxlength="300" placeholder="Optional"></textarea></div>
+          <div class="step" data-title="Interests"><h2>Favorite fandoms & other interests?</h2><p class="sub">Movies, anime, books, games, hobbies—anything you enjoy.</p><textarea id="interests" maxlength="300" placeholder="Optional"></textarea></div>
+          <div class="step" data-title="Gift style"><h2>What gifts do you enjoy?</h2><p class="sub">Choose any that sound good. This is optional.</p><div class="chips" id="gift-choices"></div></div>
+          <div class="step" data-title="Gift budget"><h2>One last thing</h2><p class="sub">Please confirm the gift budget before you finish.</p><div class="budget-note">Presents should be in the <strong>$15–$30</strong> range. Please let the host know in advance if you’d like to opt out.</div><label class="agreement"><input id="budget-confirm" type="checkbox"><span>I understand the gift range and will let the host know in advance if I need to opt out.</span></label></div>
+          <div class="step" data-title="Set a PIN"><h2>Set a 6-digit PIN</h2><p class="sub">You’ll need it with your name to look up your match later.</p><label class="field-label" for="pin">PIN</label><input class="input pin-input" id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" placeholder="6 digits" required><label class="field-label" for="pin-confirm">Confirm PIN</label><input class="input pin-input" id="pin-confirm" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" placeholder="Enter it again" required></div>
+          <div class="nav"><button class="back" id="back" type="button" hidden>Back</button><button class="next" id="next" type="button">Continue</button></div>
+          <p class="save-error" id="save-error" role="alert"></p><p class="footnote">Your answers are shared with your Secret Santa.</p>
         </form>
-        <section class="teams-section">
-          <div class="section-wrap teams-inner"><div class="section-heading teams-heading"><div><p class="eyebrow">TEAM ASSIGNMENTS</p><h2>Player<br><em>teams</em></h2></div><p>Players requesting a team are paired with players who have a setup and are open to teammates. Use the menus to switch team assignments.</p></div>
-            <div class="teams-toolbar"><div class="teams-summary"><span class="live-dot"></span><span id="team-summary">No players signed up yet</span></div><button id="clear-data" class="text-button" type="button">Remove my registrations</button></div>
-            <div id="teams-list" class="teams-list"><div class="empty-state"><span>🏛</span><strong>No players registered.</strong><p>Player registrations will appear here.</p></div></div>
-            <p class="privacy-note">Sign-ups are shared with guests on all devices. Each guest can update or remove their own registrations.</p>
-          </div>
-        </section>
       </div>
-      <div class="panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
-        <div class="panel-title"><div><p class="eyebrow dark-eyebrow">POTLUCK</p><h3>Potluck registration</h3></div><span class="panel-icon">♨</span></div>
-        <p class="food-intro">Dishes from around the world are encouraged. Select one category below. Counts include shared sign-ups.</p>
-        <div class="balance-box"><div class="balance-head"><strong>Current category counts</strong><span id="food-total">0 people</span></div><div class="balance-bar" aria-label="Potluck category balance"><span class="bar-appetizers"></span><span class="bar-mains"></span><span class="bar-desserts"></span><span class="bar-drinks"></span></div><div class="legend"><span><i class="swatch appetizers"></i>Appetizers <b id="count-appetizers">0</b></span><span><i class="swatch mains"></i>Main courses <b id="count-mains">0</b></span><span><i class="swatch desserts"></i>Desserts <b id="count-desserts">0</b></span><span><i class="swatch drinks"></i>Drinks <b id="count-drinks">0</b></span></div><p class="balance-tip" id="balance-tip">No potluck registrations yet.</p></div>
-        <form id="food-form">
-          <label class="field-label" for="food-name">Name</label><input id="food-name" name="name" placeholder="Enter your name" autocomplete="name" required maxlength="36">
-          <label class="field-label" for="food-type">Category</label><select id="food-type" name="type" required><option value="">Select a category</option><option value="appetizers">🥙 Appetizer</option><option value="mains">🍛 Main course</option><option value="desserts">🍰 Dessert</option><option value="drinks">🥤 Drinks</option></select>
-          <label class="field-label" for="food-dish">Dish or country (optional)</label><input id="food-dish" name="dish" placeholder="For example, Japanese onigiri" maxlength="70">
-          <button class="button button-dark submit-button" type="submit">Save registration <span aria-hidden="true">→</span></button><p class="form-message" id="food-message" aria-live="polite"></p>
-        </form>
-        <section class="food-roster" aria-labelledby="food-roster-title">
-          <div class="food-roster-heading"><div><p class="eyebrow dark-eyebrow">POTLUCK SIGN-UPS</p><h4 id="food-roster-title">Who is bringing what</h4></div><span class="food-roster-count" id="food-roster-count">0 dishes</span></div>
-          <div id="food-list" class="food-list"><div class="food-empty"><strong>No dishes registered yet.</strong><p>Potluck sign-ups will appear here.</p></div></div>
-          <p class="food-roster-note">This list is shared with guests on every device.</p>
-        </section>
-      </div>
-      <div class="panel resource-panel" id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
-        <div class="panel-title"><div><p class="eyebrow dark-eyebrow">CIVILIZATION VI RESOURCES</p><h3>Beginner guides and links</h3></div><span class="panel-icon">✦</span></div>
-        <p class="food-intro">Civilization VI is a turn-based strategy game. These links cover game rules, purchasing, and beginner instructions.</p>
-        <div class="link-grid">
-          <a class="resource-card" href="https://civilization.fandom.com/wiki/Civilization_VI" target="_blank" rel="noopener"><span class="resource-icon">⌕</span><span class="resource-kicker">REFERENCE</span><strong>Civilization VI Wiki</strong><small>Leaders, units, districts, victories, and game mechanics.</small><span class="resource-arrow">↗</span></a>
-          <a class="resource-card" href="https://store.steampowered.com/app/289070/Civilization_VI/" target="_blank" rel="noopener"><span class="resource-icon">↗</span><span class="resource-kicker">PURCHASE</span><strong>Steam store page</strong><small>Official store page with current price and system requirements.</small><span class="resource-arrow">↗</span></a>
-          <a class="resource-card" href="https://isthereanydeal.com/game/sid-meiers-civilization-vi/products/" target="_blank" rel="noopener"><span class="resource-icon">$</span><span class="resource-kicker">PRICE COMPARISON</span><strong>IsThereAnyDeal</strong><small>Price history and current offers from tracked retailers.</small><span class="resource-arrow">↗</span></a>
-          <a class="resource-card" href="https://store.2k.com/news/sid-meiers-civilization-vi-new-player-quick-guide" target="_blank" rel="noopener"><span class="resource-icon">✦</span><span class="resource-kicker">PUBLISHER GUIDE</span><strong>2K new player guide</strong><small>Publisher overview and information about the in-game tutorial.</small><span class="resource-arrow">↗</span></a>
-          <a class="resource-card" href="https://www.youtube.com/watch?v=UBh2YM-0xws" target="_blank" rel="noopener"><span class="resource-icon">▶</span><span class="resource-kicker">VIDEO · OFFICIAL</span><strong>Your first turns</strong><small>Official video covering early turns and settling a city.</small><span class="resource-arrow">↗</span></a>
-          <a class="resource-card" href="https://www.youtube.com/watch?v=3zBlxZdz31M" target="_blank" rel="noopener"><span class="resource-icon">▶</span><span class="resource-kicker">VIDEO · BEGINNER GUIDE</span><strong>Game basics</strong><small>Overview of core systems and victory goals.</small><span class="resource-arrow">↗</span></a>
-        </div>
-        <p class="honesty-note">No discount code is listed because a reliable current code was not available. Check Steam and the price comparison page for current sale prices.</p>
-      </div>
-      <div class="panel costume-panel" id="panel-costume" role="tabpanel" aria-labelledby="tab-costume" hidden>
-        <div class="panel-title"><div><p class="eyebrow dark-eyebrow">OPTIONAL COSTUME THEME</p><h3>Pompeii-inspired clothing</h3></div><span class="panel-icon">☼</span></div>
-        <p class="food-intro">Costumes are optional. Suggested colors include burgundy, muted pink, cream, and terracotta. A tunic, draped shawl, simple belt, or gold-colored accessory can reference ancient Roman clothing.</p>
-        <div class="style-note"><span>✦</span><p>Roman clothing included tunics and draped garments. The Royal Ontario Museum provides an overview of toga and stola styles. <a href="https://www.rom.on.ca/learn/resources/activity-wear-toga" target="_blank" rel="noopener">Royal Ontario Museum: Roman dress ↗</a></p></div>
-        <div class="moodboard">
-          <figure class="mood-large"><img src="images/roman-gown.png" alt="Long bronze and plum Roman-inspired gown with a draped cape"></figure>
-          <figure><img src="images/pompeii-fresco.png" alt="Pompeian wall painting with figures in colorful draped garments"></figure>
-          <figure><img src="images/roman-dress.png" alt="Soft gold draped Roman-inspired dress"></figure>
-          <figure><img src="images/roman-garments.png" alt="Illustration of ancient Roman tunics and togas"></figure>
-          <figure><img src="images/gladiators.png" alt="Gladiators in dark leather and tunic costume inspiration"></figure>
-        </div>
-        <div class="idea-columns">
-          <div class="idea-card"><p class="eyebrow dark-eyebrow">CLOTHING AND ACCESSORIES</p><h4>Amazon search links</h4><p>Search results are sorted by price. Listing prices and availability vary.</p><div class="shopping-links"><a href="https://www.amazon.com/s?k=roman+tunic+costume+women+men&s=price-asc-rank" target="_blank" rel="noopener">Roman tunics and base layers ↗</a><a href="https://www.amazon.com/s?k=laurel+wreath+headband+gold+leaf&s=price-asc-rank" target="_blank" rel="noopener">Laurel wreaths and leaf headbands ↗</a><a href="https://www.amazon.com/s?k=roman+gladiator+sandals+women+men&s=price-asc-rank" target="_blank" rel="noopener">Gladiator-style sandals ↗</a><a href="https://www.amazon.com/s?k=gold+roman+arm+cuff+bracelet&s=price-asc-rank" target="_blank" rel="noopener">Gold cuffs and Roman-inspired jewelry ↗</a></div></div>
-          <div class="idea-card diy-card"><p class="eyebrow dark-eyebrow">DIY TUTORIALS</p><h4>Costume instructions</h4><p>Use a bedsheet or inexpensive fabric for a draped costume. Tutorials also cover wreaths and no-sew tunics.</p><div class="shopping-links"><a href="https://www.youtube.com/watch?v=TxfLaEBJ83Q" target="_blank" rel="noopener">Toga from a bedsheet ↗</a><a href="https://www.youtube.com/results?search_query=DIY+laurel+wreath+headband+costume" target="_blank" rel="noopener">DIY laurel wreath tutorials ↗</a><a href="https://www.youtube.com/results?search_query=DIY+Roman+tunic+costume+no+sew" target="_blank" rel="noopener">No-sew Roman tunic tutorials ↗</a></div><a class="history-link" href="https://www.pompeionline.net/en/archaeological-park-of-pompeii/pompeian-curiosities/fashion-in-ancient-pompeii" target="_blank" rel="noopener">Pompeii Online: ancient fashion ↗</a></div>
-        </div>
-      </div>
+      <div class="done" id="done" role="status" aria-live="polite"><div class="snow" id="snow" aria-hidden="true"></div><div class="check">✓</div><h2>You’re all set!</h2><p>Your match and their answers will be ready Saturday, December 5 at 8:00 pm ET.</p><p>Use your name and PIN to look them up again.</p></div>
     </section>
-
-    <footer><div class="brand footer-brand"><span class="brand-mark">✳</span><span>FRIENDSGIVING <span class="brand-muted">· CIV 6</span></span></div><span>Event information and registration</span></footer>
+    <section class="card lookup-card" id="lookup-card" hidden aria-label="Look up Secret Santa match"><h2>Look up your match</h2><p class="sub">Enter the name you signed up with and your 6-digit PIN.</p><form id="lookup-form"><label class="field-label" for="lookup-name">Name</label><input class="input" id="lookup-name" autocomplete="name" maxlength="80" required><label class="field-label" for="lookup-pin">PIN</label><input class="input pin-input" id="lookup-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required><button class="next lookup-submit" type="submit">Look up match</button></form><p class="save-error" id="lookup-status" role="status"></p><div class="match-result" id="match-result" hidden><h3 id="match-name"></h3><div id="match-hints"></div></div><button type="button" class="back-to-signup" id="back-to-signup">Back to signup</button></section>
+    <section class="ideas"><h2>Party ideas and suggestions</h2><p>Game or activity suggestions are visible to everyone.</p><form class="idea-form" id="idea-form"><input id="idea" maxlength="160" placeholder="Add a suggestion" aria-label="Party idea or suggestion" required><button type="submit">Add</button></form><ul class="idea-list" id="idea-list"></ul><p class="empty" id="empty-ideas">No suggestions yet.</p><p class="privacy" id="setup-note">Connecting to the shared signup list…</p></section>
   </main>
+  <footer class="artist-credit">Background artwork by <a href="https://www.instagram.com/shinnnart/?e=aa6b30d6-379c-42b0-885b-608c54fd2b93&amp;g=5" target="_blank" rel="noopener noreferrer">shinnnart</a></footer>
+  <script>
+    const options=['Funny / gag gifts','Unique finds','Nerdy gifts','Keepsakes','Cozy things','Food & treats','Handmade gifts','Surprises'];
+    const choices=document.getElementById('gift-choices');
+    options.forEach((label,i)=>{const item=document.createElement('span');item.className='chip';item.innerHTML=`<input type="checkbox" id="gift-${i}" value="${label}"><label for="gift-${i}">${label}</label>`;choices.append(item)});
+    const config=window.SECRET_SANTA_SUPABASE||{};
+    const db=window.supabase&&config.url&&config.anonKey?window.supabase.createClient(config.url,config.anonKey):null;
+    let backendReady=false,current=0;
+    const steps=[...document.querySelectorAll('.step')],back=document.getElementById('back'),next=document.getElementById('next'),stepName=document.getElementById('step-name'),stepCount=document.getElementById('step-count'),progress=document.querySelector('[role=progressbar]'),bar=document.getElementById('progress');
+    function showStep(){steps.forEach((step,i)=>step.classList.toggle('active',i===current));stepName.textContent=steps[current].dataset.title;stepCount.textContent=`${current+1} of ${steps.length}`;bar.style.width=`${((current+1)/steps.length)*100}%`;progress.setAttribute('aria-valuenow',current+1);back.hidden=current===0;next.textContent=current===steps.length-1?'Finish signup':'Continue';}
+    back.addEventListener('click',()=>{if(current>0){current--;showStep()}});
+    async function updateSignupCount(){let count=Number(localStorage.getItem('secret-santa-preview-count-v1')||0);if(backendReady){const result=await db.rpc('get_secret_santa_signup_count');if(!result.error)count=Number(result.data)||0;}document.getElementById('signup-count').textContent=`${count} ${count===1?'person has':'people have'} signed up so far`;}
+    async function renderIdeas(){const list=document.getElementById('idea-list');list.replaceChildren();let values=[];if(backendReady){const result=await db.from('secret_santa_ideas').select('id,suggestion').order('created_at',{ascending:false}).limit(50);if(!result.error)values=(result.data||[]).map(row=>row.suggestion);}if(!backendReady)values=JSON.parse(localStorage.getItem('secret-santa-preview-ideas-v1')||'[]');values.forEach(value=>{const li=document.createElement('li');li.textContent=value;list.append(li)});document.getElementById('empty-ideas').style.display=values.length?'none':'block';}
+    function setSignupError(message){document.getElementById('save-error').textContent=message;}
+    async function postFunction(name,body){const session=await db.auth.getSession(),token=session.data.session?.access_token;if(!token)throw new Error('Session unavailable');const response=await fetch(`${config.url}/functions/v1/${name}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:config.anonKey,Authorization:`Bearer ${token}`},body:JSON.stringify(body)});let result={};try{result=await response.json()}catch{}return{response,result};}
+    function showMatch(data){document.getElementById('match-result').hidden=false;document.getElementById('match-name').textContent=`Your match: ${data.match.name}`;const hints=document.getElementById('match-hints');hints.replaceChildren();const addHint=(label,value)=>{if(!value)return;const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+' ';p.append(strong,document.createTextNode(value));hints.append(p)};addHint('Holiday tradition:',data.match.holiday_tradition);addHint('Fandoms & interests:',data.match.interests);addHint('Gift styles:',(data.match.gift_types||[]).join(', '));}
+    document.getElementById('open-lookup').addEventListener('click',()=>{document.getElementById('signup-card').hidden=true;document.getElementById('lookup-card').hidden=false;document.getElementById('lookup-status').textContent='';document.getElementById('match-result').hidden=true;document.getElementById('lookup-name').focus();});
+    document.getElementById('back-to-signup').addEventListener('click',()=>{document.getElementById('lookup-card').hidden=true;document.getElementById('signup-card').hidden=false;});
+    document.getElementById('lookup-form').addEventListener('submit',async event=>{event.preventDefault();const name=document.getElementById('lookup-name').value.trim(),pin=document.getElementById('lookup-pin').value;const status=document.getElementById('lookup-status');status.textContent='Checking…';document.getElementById('match-result').hidden=true;try{if(!backendReady)throw new Error('Shared lookup is not connected yet. Please try again after the site is fully set up.');const {response,result}=await postFunction('lookup-secret-santa',{name,pin});if(!response.ok){status.textContent=result.error||'That name and PIN did not match.';return}if(!result.ready){status.textContent='Your match will be ready Saturday, December 5 at 8:00 pm ET.';return}status.textContent='';showMatch(result);document.getElementById('lookup-pin').value='';}catch{status.textContent='Lookup is unavailable right now. Please try again shortly.';}});
+    async function connectBackend(){const setupNote=document.getElementById('setup-note'),countNote=document.querySelector('.count-note');if(!db){setupNote.textContent='Preview mode: signups and suggestions stay in this browser.';countNote.textContent='Preview count is stored in this browser only.';await updateSignupCount();await renderIdeas();return}try{const auth=await db.auth.signInAnonymously();if(auth.error)throw auth.error;const countCheck=await db.rpc('get_secret_santa_signup_count');if(countCheck.error)throw countCheck.error;backendReady=true;setupNote.textContent='Party ideas and suggestions are shared with everyone.';countNote.textContent='Live total across registered guests.';await updateSignupCount();await renderIdeas();}catch{backendReady=false;setupNote.textContent='Preview mode: signups and suggestions stay in this browser.';countNote.textContent='Preview count is stored in this browser only.';await updateSignupCount();await renderIdeas();}}
+    next.addEventListener('click',async()=>{
+      if(current===0){const name=document.getElementById('name');if(!name.value.trim()){name.setCustomValidity('Please enter your name.');name.reportValidity();name.setCustomValidity('');return}}
+      if(current===steps.length-1){
+        const pin=document.getElementById('pin'),pinConfirm=document.getElementById('pin-confirm');
+        if(!/^\d{6}$/.test(pin.value)){pin.setCustomValidity('Enter a 6-digit PIN.');pin.reportValidity();pin.setCustomValidity('');return}
+        if(pin.value!==pinConfirm.value){pinConfirm.setCustomValidity('The PINs do not match.');pinConfirm.reportValidity();pinConfirm.setCustomValidity('');return}
+        const signup={name:document.getElementById('name').value.trim(),holiday_tradition:document.getElementById('tradition').value.trim(),interests:document.getElementById('interests').value.trim(),gift_types:[...choices.querySelectorAll('input:checked')].map(x=>x.value),budget_confirmed:document.getElementById('budget-confirm').checked,pin:pin.value};
+        if(!signup.budget_confirmed){setSignupError('Please confirm the gift range before finishing.');current=steps.findIndex(step=>step.dataset.title==='Gift budget');showStep();return}
+        if(backendReady){next.disabled=true;next.textContent='Saving…';try{const {response,result}=await postFunction('register-secret-santa',signup);if(!response.ok){setSignupError(response.status===409?'That name has already been used. Add your last initial or choose a nickname.':(result.error||'Could not save your signup. Please try again.'));next.disabled=false;next.textContent='Finish signup';return}}catch{setSignupError('Could not reach the signup service. Please try again.');next.disabled=false;next.textContent='Finish signup';return}next.disabled=false;}
+        else{const key='secret-santa-preview-signup-v1';if(!localStorage.getItem(key)){const count=Number(localStorage.getItem('secret-santa-preview-count-v1')||0)+1;localStorage.setItem('secret-santa-preview-count-v1',String(count));}localStorage.setItem(key,JSON.stringify({...signup,pin:undefined}));}
+        await updateSignupCount();pin.value='';pinConfirm.value='';document.getElementById('wizard').style.display='none';document.getElementById('done').classList.add('show');makeSnow();window.scrollTo({top:0,behavior:'smooth'});return
+      }
+      if(steps[current].dataset.title==='Gift budget'&&!document.getElementById('budget-confirm').checked){const policy=document.getElementById('budget-confirm');policy.setCustomValidity('Please confirm the gift range and opt-out information.');policy.reportValidity();policy.setCustomValidity('');return}
+      current++;showStep();
+    });
+    function makeSnow(){const root=document.getElementById('snow');for(let i=0;i<32;i++){const f=document.createElement('i');f.className='flake';f.textContent=i%3===0?'✦':'•';f.style.left=`${Math.random()*100}%`;f.style.setProperty('--size',`${7+Math.random()*10}px`);f.style.setProperty('--speed',`${3+Math.random()*4}s`);f.style.setProperty('--delay',`${Math.random()*2.4}s`);f.style.setProperty('--drift',`${Math.round(Math.random()*54-27)}px`);root.append(f)}}
+    document.getElementById('idea-form').addEventListener('submit',async event=>{event.preventDefault();const input=document.getElementById('idea'),value=input.value.trim();if(!value)return;if(backendReady){const result=await db.from('secret_santa_ideas').insert({suggestion:value});if(result.error){document.getElementById('setup-note').textContent='Could not add that suggestion. Please try again.';return}}else{const key='secret-santa-preview-ideas-v1',values=JSON.parse(localStorage.getItem(key)||'[]');values.unshift(value);localStorage.setItem(key,JSON.stringify(values))}input.value='';await renderIdeas()});
+    connectBackend();
+  </script>
 </body>
 </html>
+.lookup-link-wrap{text-align:center;margin:-9px 0 16px}.lookup-link,.back-to-signup{border:0;background:none;color:#f0a0b4;text-decoration:underline;text-underline-offset:3px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:8px;cursor:pointer}.lookup-card[hidden]{display:none}.lookup-submit{width:100%;height:48px;border-radius:8px;margin-top:18px;font-size:15px;font-weight:650;cursor:pointer}.match-result{margin-top:18px;padding:16px;border:1px solid #514653;border-radius:10px;background:#19161b}.match-result h3{margin:0 0 12px;color:#ffdce8;font-size:19px}.match-result p{margin:8px 0;color:#e1d7e4;font-size:13px}.match-result strong{color:#f0a0b4}.back-to-signup{display:block;margin:12px auto 0}.pin-input{letter-spacing:.2em}
+
