@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141017">
+  <title>Tournament Control Room · Skyhaven</title>
+  <link rel="stylesheet" href="tournament-desk.css">
+  <script defer src="supabase-config.js"></script>
+  <script defer src="tournament-desk.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="tournament.html">← Tournament signup</a>
+    <span>SKYHAVEN</span>
+    <span class="save-note">Results saved in this browser</span>
+  </header>
+  <main>
+    <header class="hero">
+      <div><h1>Tournament Control Room</h1><p>Call matches, fill setups, and run the double elimination bracket.</p></div>
+      <span id="phase" class="badge">Registration open</span>
+    </header>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="lobby" class="panel lobby" aria-labelledby="lobby-title">
+      <div>
+        <h2 id="lobby-title">Prepare the bracket</h2>
+        <p>Keep sharing the signup link. The roster refreshes here until you start.</p>
+        <label for="setup-count">Number of setups</label>
+        <input id="setup-count" type="number" min="1" max="64" value="2" required>
+        <div class="actions">
+          <button id="refresh" class="quiet">Refresh signups</button>
+          <button id="start" class="primary" disabled>Review and start</button>
+        </div>
+      </div>
+      <div><h2 id="roster-title">Current seeds</h2><ol id="roster" aria-labelledby="roster-title"></ol></div>
+    </section>
+    <section id="running" hidden>
+      <div id="champion" class="panel champion" hidden></div>
+      <div class="desk">
+        <section class="panel" aria-labelledby="setups-title">
+          <header class="section-head"><h2 id="setups-title">Setups</h2><span id="occupancy" class="badge"></span></header>
+          <div id="stations" class="stations"></div>
+          <form id="resize" class="actions"><label for="new-count">Number of setups</label><input id="new-count" type="number" min="1" max="64" required><button class="quiet">Update</button></form>
+        </section>
+        <section class="panel" aria-labelledby="queue-title">
+          <header class="section-head"><h2 id="queue-title">Call next</h2><span id="ready-count" class="badge"></span></header>
+          <p>Call a ready match to the next free setup. Active players stay out of the queue.</p>
+          <div id="queue"></div>
+        </section>
+      </div>
+      <section class="panel bracket" aria-labelledby="bracket-title">
+        <header class="section-head"><h2 id="bracket-title">Live bracket</h2><button id="undo" class="quiet">Undo last result</button></header>
+        <div id="lanes"></div>
+      </section>
+      <footer class="actions"><button id="reopen" class="quiet" hidden>Reopen roster</button><button id="backup" class="quiet">Download backup</button></footer>
+    </section>
+    <div class="restore"><label for="restore">Restore desktop backup</label><input id="restore" type="file" accept="application/json,.json"></div>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-detail"></p>
+      <div class="actions"><button class="quiet" value="cancel" autofocus>Cancel</button><button id="confirm-action" class="primary" value="yes">Confirm</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
