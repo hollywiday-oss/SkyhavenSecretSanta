@@ -8,6 +8,8 @@ let state = null;
 let roster = [];
 let refreshBusy = false;
 let storageReady = true;
+let selectedMatch = null;
+const guided = () => location.hash === '#run';
 
 function element(parent, tag, text = '', className = '') {
   const node = document.createElement(tag);
@@ -21,7 +23,7 @@ function button(parent, label, action, style = 'quiet') {
   const node = element(parent, 'button', label, style);
   node.type = 'button';
   node.onclick = () => {
-    try { action(); } catch (error) { notice(error.message); }
+    Promise.resolve().then(action).catch(error => notice(error.message));
   };
   return node;
 }
@@ -106,10 +108,16 @@ function validate(candidate) {
   const matches = bracket(candidate.players);
   const recorded = new Map();
   for (const entry of candidate.results) {
-    if (!Array.isArray(entry) || entry.length !== 2) throw Error('Invalid saved result.');
-    const [id, winner] = entry;
+    if (!Array.isArray(entry) || ![2, 3].includes(entry.length)) throw Error('Invalid saved result.');
+    const [id, winner, score] = entry;
     const match = resolve(matches, recorded).get(id);
     if (match?.status !== 'ready' || !match.players.includes(winner)) throw Error('Invalid result order or winner.');
+    if (entry.length === 3) {
+      const winIndex = match.players.indexOf(winner);
+      if (!Array.isArray(score) || score.length !== 2 || score[winIndex] !== 2 || ![0, 1].includes(score[1 - winIndex])) {
+        throw Error('Invalid first-to-two score.');
+      }
+    }
     recorded.set(id, winner);
   }
   const board = resolve(matches, recorded);
@@ -125,6 +133,10 @@ function validate(candidate) {
     }
     setups.add(setup);
     match.players.forEach(player => busy.add(player));
+  }
+  if (candidate.deferred !== undefined &&
+      (!Array.isArray(candidate.deferred) || candidate.deferred.some(id => !board.has(id)))) {
+    throw Error('Invalid skipped match list.');
   }
   return board;
 }
@@ -199,9 +211,50 @@ const roundName = match => match.lane === 'F'
   ? (match.round === 1 ? 'Grand final' : 'Grand final reset')
   : (match.lane === 'W' ? 'Winners' : 'Losers') + ' round ' + match.round;
 
-function renderBracket(board, name, active) {
+function focusRunner() {
+  $('runner').scrollIntoView({block: 'start'});
+  $('runner-title').focus({preventScroll: true});
+}
+
+function drawConnections(layout, canvas, cards, rows) {
+  requestAnimationFrame(() => {
+    if (!layout.isConnected) return;
+    const bounds = layout.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.ceil(bounds.width * scale);
+    canvas.height = Math.ceil(bounds.height * scale);
+    canvas.style.width = bounds.width + 'px';
+    canvas.style.height = bounds.height + 'px';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(scale, scale);
+    ctx.strokeStyle = '#997698';
+    ctx.lineWidth = 1.5;
+    for (const match of rows) {
+      const target = cards.get(match.id).getBoundingClientRect();
+      match.slots.forEach((slot, index) => {
+        const source = cards.get(slot?.id)?.getBoundingClientRect();
+        if (!source || source.right >= target.left) return;
+        const x1 = source.right - bounds.left;
+        const x2 = target.left - bounds.left;
+        const y1 = source.top - bounds.top + source.height / 2;
+        const y2 = target.top - bounds.top + target.height * (index === 0 ? .4 : .65);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo((x1 + x2) / 2, y1);
+        ctx.lineTo((x1 + x2) / 2, y2);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+    }
+  });
+}
+
+function renderBracket(board, name, active, runnable = new Set()) {
   const lanes = $('lanes');
+  const scrolls = Array.from(lanes.querySelectorAll('.rounds'), lane => lane.scrollLeft);
   lanes.replaceChildren();
+  const scores = new Map((state?.results ?? []).map(([id, , score]) => [id, score]));
   for (const [key, label] of [['W','Winners'], ['L','Losers'], ['F','Finals']]) {
     const rows = [...board.values()].filter(match => match.lane === key && match.status !== 'skip' &&
       !(match.status === 'bye' && match.winner === null));
@@ -209,35 +262,153 @@ function renderBracket(board, name, active) {
     const lane = element(lanes, 'section', '', 'lane');
     element(lane, 'h3', label);
     const rounds = element(lane, 'div', '', 'rounds');
+    const layout = element(rounds, 'div', '', 'round-layout');
+    const canvas = element(layout, 'canvas');
+    canvas.setAttribute('aria-hidden', 'true');
     const columns = new Map();
+    const cards = new Map();
     for (const match of rows) {
       if (!columns.has(match.round)) {
-        const column = element(rounds, 'div', '', 'round');
+        const column = element(layout, 'div', '', 'round');
         element(column, 'h3', key === 'F' ? roundName(match) : 'Round ' + match.round);
-        columns.set(match.round, column);
+        columns.set(match.round, element(column, 'div', '', 'round-matches'));
       }
-      const card = element(columns.get(match.round), 'article', '', 'match');
-      element(card, 'strong', match.id, 'meta');
-      for (const player of match.players) {
+      const column = columns.get(match.round);
+      const card = runnable.has(match.id) ? button(column, '', () => {
+        selectedMatch = match.id;
+        render();
+        focusRunner();
+      }, 'match match-select') : element(column, 'article', '', 'match');
+      if (runnable.has(match.id) && selectedMatch === match.id) card.setAttribute('aria-current', 'true');
+      cards.set(match.id, card);
+      element(card, 'span', match.id, 'meta');
+      for (const [index, player] of match.players.entries()) {
         const won = player && player !== pending && player === match.winner && match.status === 'done';
-        element(card, 'span', name(player) + (won ? ' · won' : ''), won ? 'winner' : '');
+        const line = element(card, 'span', '', 'score-line');
+        const source = match.slots[index];
+        const label = player === pending && source ? (source.outcome === 'winner' ? 'Winner of ' : 'Loser of ') + source.id : name(player);
+        const score = scores.get(match.id);
+        element(line, 'span', label + (won && !score ? ' · won' : ''), won ? 'winner' : '');
+        if (score) element(line, 'b', score[index]);
       }
       const status = active.has(match.id) ? 'Setup ' + active.get(match.id) :
         ({ waiting: 'Waiting', ready: 'Ready', done: 'Complete', bye: 'Advances by bye' })[match.status];
-      element(card, 'small', status, 'meta');
+      element(card, 'span', status, 'meta');
     }
+    rounds.scrollLeft = scrolls.shift() ?? 0;
+    drawConnections(layout, canvas, cards, rows);
   }
 }
 
+function renderRunner(board, name, active, ready, free, champion) {
+  const root = $('runner-content');
+  root.replaceChildren();
+  const deferred = new Set(state.deferred ?? []);
+  const readyIds = new Set(ready.map(match => match.id));
+  const open = [...active.keys()].map(id => board.get(id));
+  const selected = readyIds.has(selectedMatch) || active.has(selectedMatch) ? board.get(selectedMatch) : null;
+  const match = selected ?? open[0] ?? ready.find(row => !deferred.has(row.id));
+  $('runner-count').textContent = champion ? 'Complete' : ready.length + ' ready · ' + active.size + ' playing';
+  if (!match) {
+    selectedMatch = null;
+    element(root, 'p', champion ? 'All matches are complete.' : ready.length ? 'The remaining ready matches were skipped.' : 'Waiting for the next matchup.');
+    if (ready.length) {
+      button(element(root, 'div', '', 'actions'), 'Return to skipped matches', () => {
+        save({...state, deferred: []});
+        focusRunner();
+      }, 'primary');
+    }
+    return new Set([...readyIds, ...active.keys()]);
+  }
+  selectedMatch = match.id;
+  const setup = active.get(match.id);
+  const names = match.players.map(name);
+  element(root, 'p', roundName(match) + ' · ' + match.id + (setup ? ' · Setup ' + setup : ''), 'meta');
+  element(root, 'h3', names.join(' vs '), 'runner-match');
+
+  if (!setup) {
+    const actions = element(root, 'div', '', 'actions');
+    button(actions, free ? 'Confirm playing · Setup ' + free : 'All setups are busy', () => {
+      save({...state, calls: [...state.calls, [free, match.id]],
+        deferred: [...deferred].filter(id => id !== match.id)});
+      focusRunner();
+    }, 'primary').disabled = !free;
+    button(actions, 'Skip for now', () => {
+      selectedMatch = null;
+      save({...state, deferred: [...new Set([...deferred, match.id])]});
+      focusRunner();
+    });
+    return new Set([...readyIds, ...active.keys()]);
+  }
+
+  const form = element(root, 'form');
+  const fieldset = element(form, 'fieldset');
+  element(fieldset, 'legend', 'Final score · first to two wins');
+  const choices = element(fieldset, 'div', '', 'score-choices');
+  const options = [[2, 0], [2, 1], [1, 2], [0, 2]];
+  for (const [index, score] of options.entries()) {
+    const label = element(choices, 'label');
+    const input = element(label, 'input');
+    input.type = 'radio';
+    input.name = 'score';
+    input.value = index;
+    input.required = true;
+    element(label, 'span', names[score[0] === 2 ? 0 : 1] + ' wins 2–' + Math.min(...score));
+  }
+  const actions = element(form, 'div', '', 'actions');
+  const submit = element(actions, 'button', 'Save score · next match', 'primary');
+  submit.type = 'submit';
+  button(actions, 'Skip for now', () => {
+    selectedMatch = null;
+    save({...state, calls: state.calls.filter(([, id]) => id !== match.id),
+      deferred: [...new Set([...deferred, match.id])]});
+    focusRunner();
+  });
+  form.onsubmit = event => {
+    event.preventDefault();
+    const choice = new FormData(form).get('score');
+    const score = choice === null ? null : options[Number(choice)];
+    if (!score) return;
+    const winner = match.players[score[0] === 2 ? 0 : 1];
+    try {
+      selectedMatch = null;
+      save({...state, calls: state.calls.filter(([, id]) => id !== match.id),
+        results: [...state.results, [match.id, winner, score]]});
+      notice('Saved ' + match.id + ' · ' + names[0] + ' ' + score.join('–') + ' ' + names[1] + '.');
+      focusRunner();
+    } catch (error) { notice(error.message); }
+  };
+  return new Set([...readyIds, ...active.keys()]);
+}
+
 function render() {
+  const runMode = guided();
+  $('page-title').textContent = runMode ? 'Run bracket' : 'Tournament Control Room';
+  $('page-help').textContent = runMode ? 'Run one match at a time or choose a ready match from the bracket.' :
+    'Call matches, fill setups, and run the double elimination bracket.';
+  for (const link of document.querySelectorAll('.view-link')) {
+    if ((link.hash === '#run') === runMode) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
   $('lobby').hidden = Boolean(state);
   $('running').hidden = !state;
+  $('runner').hidden = !runMode;
+  $('desk').hidden = runMode;
+  $('bracket-panel').hidden = !state && (!runMode || roster.length < 2);
+  $('bracket-tools').hidden = !state;
+  $('bracket-title').textContent = state ? 'Live bracket' : 'Bracket preview';
+  $('undo').hidden = !state;
+  $('start').textContent = runMode ? 'Start bracket' : 'Review and start';
   $('phase').textContent = state ? 'Roster locked' : 'Registration open';
   if (!state) {
     $('roster').replaceChildren();
     for (const player of roster) element($('roster'), 'li', player.name);
     $('roster-title').textContent = 'Current seeds · ' + roster.length;
     $('start').disabled = !storageReady || refreshBusy || roster.length < 2;
+    if (runMode && roster.length >= 2) {
+      const names = new Map(roster.map(player => [player.id, player.name]));
+      renderBracket(resolve(bracket(roster), new Map()), id => names.get(id) ?? 'Bye', new Map());
+    }
     return;
   }
   const board = resolve(bracket(state.players), new Map(state.results));
@@ -259,6 +430,11 @@ function render() {
   $('new-count').value = state.setupCount;
   $('undo').disabled = !state.results.length;
   $('reopen').hidden = Boolean(state.results.length || state.calls.length);
+
+  if (runMode) {
+    renderBracket(board, name, active, renderRunner(board, name, active, ready, free, champion));
+    return;
+  }
 
   $('stations').replaceChildren();
   for (const setup of setupNumbers()) {
@@ -311,10 +487,11 @@ $('start').onclick = async () => {
   const setupCount = count.valueAsNumber;
   if (!await refresh() || roster.length < 2 || state) return;
   const players = roster;
-  if (!await confirmAction('Start the tournament?', 'Lock these ' + players.length + ' seeds and open ' + setupCount + ' setup' + (setupCount === 1 ? '.' : 's.'), 'Start tournament')) return;
+  if (!await confirmAction('Start the tournament?', 'Lock these ' + players.length + ' seeds and open ' + setupCount + ' setup' + (setupCount === 1 ? '.' : 's.'), guided() ? 'Start bracket' : 'Start tournament')) return;
   try {
     save({version: 1, players, setupCount, calls: [], results: []});
-    notice('Roster locked. Call the first match when your setups are ready.');
+    notice('Roster locked. The first ready match is available.');
+    if (guided()) focusRunner();
   } catch (error) { notice(error.message); }
 };
 
@@ -367,6 +544,7 @@ $('restore').onchange = async event => {
 window.addEventListener('storage', event => {
   if (event.key === storageKey) notice('This bracket changed in another tab. Reload this page before continuing.');
 });
+window.addEventListener('hashchange', () => { selectedMatch = null; render(); });
 try {
   saved = localStorage.getItem(storageKey);
   if (saved) {

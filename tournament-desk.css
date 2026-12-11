@@ -39,11 +39,30 @@ h3{font-size:14px}
 .meta{display:block;color:var(--muted);font-size:12px}
 .bracket{margin-top:18px}
 .lane{margin-top:14px}
-.rounds{display:flex;align-items:flex-start;overflow-x:auto;gap:10px;padding:4px 0 12px}
+.rounds{overflow-x:auto;padding:4px 3px 12px}
+.round-layout{display:flex;align-items:stretch;gap:28px;position:relative;width:max-content;min-width:100%}
+.round-layout canvas{position:absolute;inset:0;pointer-events:none}
+.round-layout .round{position:relative;grid-template-rows:auto 1fr;align-content:start}
+.round-matches{display:flex;min-height:0;flex-direction:column;justify-content:space-around;gap:10px}
 .round{flex:0 0 195px;display:grid;gap:8px}
 .match span{display:block}
 .match .winner,.champion{color:var(--green)}
 .match .meta{margin-top:5px}
+.match-select{width:100%;text-align:left;font-weight:inherit}
+.match-select[aria-current=true]{border-color:var(--pink)}
+.match .score-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.match .score-line b{color:var(--gold);font-variant-numeric:tabular-nums}
+.view-link{display:inline-block;border:1px solid var(--edge);border-radius:9px;padding:8px 13px;font-weight:700;text-decoration:none}
+.view-link[aria-current=page]{border-color:var(--pink)}
+.runner{padding:clamp(18px,4vw,34px);min-height:230px;scroll-margin-top:16px}
+.runner-match{font-size:clamp(25px,5vw,44px);line-height:1.15;overflow-wrap:anywhere;margin:12px 0}
+.score-choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.runner fieldset{min-width:0;border:1px solid var(--edge);border-radius:10px;padding:10px 12px 14px}
+.score-choices label{position:relative;cursor:pointer}
+.score-choices input{position:absolute;opacity:0}
+.score-choices span{display:block;padding:8px 12px;border:1px solid var(--edge);border-radius:9px}
+.score-choices input:checked + span{background:#4a2e47;border-color:var(--pink)}
+.score-choices input:focus-visible + span{outline:2px solid var(--pink);outline-offset:3px}
 .champion{margin-bottom:16px;border-color:#587567;font-size:1.2rem;font-weight:750}
 .restore{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px;font-size:13px}
 dialog{max-width:min(440px,calc(100vw - 30px));border:1px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);padding:22px}

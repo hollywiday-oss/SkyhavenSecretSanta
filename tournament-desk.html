@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141017">
   <title>Tournament Control Room · Skyhaven</title>
-  <link rel="stylesheet" href="tournament-desk.css">
+  <link rel="stylesheet" href="tournament-desk.css?v=run-bracket">
   <script defer src="supabase-config.js"></script>
-  <script defer src="tournament-desk.js"></script>
+  <script defer src="tournament-desk.js?v=run-bracket"></script>
 </head>
 <body>
   <header class="top">
@@ -17,9 +17,13 @@
   </header>
   <main>
     <header class="hero">
-      <div><h1>Tournament Control Room</h1><p>Call matches, fill setups, and run the double elimination bracket.</p></div>
+      <div><h1 id="page-title">Tournament Control Room</h1><p id="page-help">Call matches, fill setups, and run the double elimination bracket.</p></div>
       <span id="phase" class="badge">Registration open</span>
     </header>
+    <nav class="actions desk-nav" aria-label="Tournament views">
+      <a class="quiet view-link" href="#">Control room</a>
+      <a class="primary view-link" href="#run">Run bracket</a>
+    </nav>
     <p id="notice" role="status" aria-live="polite"></p>
     <section id="lobby" class="panel lobby" aria-labelledby="lobby-title">
       <div>
@@ -36,7 +40,11 @@
     </section>
     <section id="running" hidden>
       <div id="champion" class="panel champion" hidden></div>
-      <div class="desk">
+      <section id="runner" class="panel runner" aria-labelledby="runner-title" hidden>
+        <header class="section-head"><h2 id="runner-title" tabindex="-1">Run match</h2><span id="runner-count" class="badge"></span></header>
+        <div id="runner-content"></div>
+      </section>
+      <div id="desk" class="desk">
         <section class="panel" aria-labelledby="setups-title">
           <header class="section-head"><h2 id="setups-title">Setups</h2><span id="occupancy" class="badge"></span></header>
           <div id="stations" class="stations"></div>
@@ -48,12 +56,12 @@
           <div id="queue"></div>
         </section>
       </div>
-      <section class="panel bracket" aria-labelledby="bracket-title">
-        <header class="section-head"><h2 id="bracket-title">Live bracket</h2><button id="undo" class="quiet">Undo last result</button></header>
-        <div id="lanes"></div>
-      </section>
-      <footer class="actions"><button id="reopen" class="quiet" hidden>Reopen roster</button><button id="backup" class="quiet">Download backup</button></footer>
     </section>
+    <section id="bracket-panel" class="panel bracket" aria-labelledby="bracket-title" hidden>
+      <header class="section-head"><h2 id="bracket-title">Bracket preview</h2><button id="undo" class="quiet" hidden>Undo last result</button></header>
+      <div id="lanes"></div>
+    </section>
+    <footer id="bracket-tools" class="actions" hidden><button id="reopen" class="quiet" hidden>Reopen roster</button><button id="backup" class="quiet">Download backup</button></footer>
     <div class="restore"><label for="restore">Restore desktop backup</label><input id="restore" type="file" accept="application/json,.json"></div>
   </main>
   <dialog id="confirm">
