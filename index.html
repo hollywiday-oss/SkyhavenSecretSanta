@@ -4,85 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141017">
-  <title>Skyhaven Tournament Results</title>
+  <title>Skyhaven Event Results</title>
   <link rel="stylesheet" href="tournament-desk.css?v=run-bracket">
   <style>
-    main{max-width:1120px}.results-heading{margin-bottom:22px}.podium,.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result-section{margin:25px 0}.result-section h2{margin-bottom:8px}.result-section p{margin-bottom:12px}.place{margin:0;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:14px;overflow-wrap:anywhere}.place strong{display:block;font-size:clamp(17px,3vw,24px)}.place small{color:var(--pink)}.place:first-child{border-color:#94705c}.place:first-child strong{color:var(--gold)}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:9px 10px;border-bottom:1px solid var(--edge)}thead th{color:var(--pink);font-size:.86rem}td:nth-child(n+3){font-variant-numeric:tabular-nums;white-space:nowrap}tbody th{font-weight:650}summary{cursor:pointer;color:var(--pink);font-weight:700}details .table-scroll{margin-top:12px}.results-nav{flex-wrap:wrap;align-items:center}.results-nav a{font-size:.9rem}.results-nav strong{letter-spacing:.12em}.highlights{margin-bottom:12px}@media(max-width:600px){.podium,.highlights{grid-template-columns:1fr}.panel{padding:16px}td,th{padding:8px 5px}.results-heading .badge{white-space:normal}}
+    main{max-width:1100px}.site-nav{align-items:center;flex-wrap:wrap}.site-nav strong{letter-spacing:.14em}.site-links{display:flex;flex-wrap:wrap;gap:16px}.result-hero{margin-bottom:22px}.result-section{margin:18px 0}.result-section h2{margin-bottom:8px}.result-section p{margin-bottom:8px}.winner-banner{padding:17px 20px;border:1px solid #8c6659;border-radius:12px;background:linear-gradient(115deg,#3a2730,#231b26);margin:12px 0 16px}.winner-banner span{display:block;color:var(--pink);font-size:.85rem}.winner-banner strong{display:block;color:var(--gold);font-size:clamp(25px,6vw,42px)}.two-col,.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:9px 8px;border-bottom:1px solid var(--edge)}thead th{color:var(--pink);font-size:.85rem}td{font-variant-numeric:tabular-nums;white-space:nowrap}tbody th{font-weight:650}.result-head{display:flex;justify-content:space-between;align-items:start;gap:10px}.result-head h3{font-size:1rem}.result-card .match-winner{color:var(--green);margin-top:6px}.pick-lines{margin:8px 0}.pick-lines dt{color:var(--pink);font-size:.8rem;font-weight:700}.pick-lines dd{margin:0 0 8px;color:var(--muted)}.method{margin-top:12px;font-size:.85rem}.highlight-title{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:4px}@media(max-width:760px){.two-col,.match-grid{grid-template-columns:1fr}.panel{padding:16px}.site-links{gap:12px}}
   </style>
 </head>
 <body>
-  <header class="top results-nav"><strong>SKYHAVEN</strong><a href="secret-santa.html">Secret Santa</a></header>
+  <header class="top site-nav"><strong>SKYHAVEN</strong><nav class="site-links" aria-label="Results sections"><a href="#placements">Placements</a><a href="#predictions">Predictions</a><a href="#sets">Match results</a></nav></header>
   <main>
-    <header class="hero results-heading"><div><h1>Tournament results</h1><p>19 players · 37 completed sets</p></div><span class="badge">Complete</span></header>
-    <section class="podium" aria-label="Final placements">
-      <p class="place"><small>Champion</small><strong>FreeDubs</strong></p>
-      <p class="place"><small>Runner-up</small><strong>ÆON</strong></p>
-      <p class="place"><small>Third place</small><strong>F Rank</strong></p>
-    </section>
-    <section class="panel result-section" aria-labelledby="prediction-title">
-      <h2 id="prediction-title">Prediction leaderboard</h2>
-      <div class="highlights">
-        <div class="place"><small>Highest accuracy</small><strong>Isaac/Heart</strong>1 of 1 correct · 100%</div>
-        <div class="place"><small>Best with 10+ picks</small><strong>Jdaddy</strong>17 of 21 correct · 81%</div>
-        <div class="place"><small>Most correct picks</small><strong>hols</strong>18 of 24 correct · 75%</div>
-      </div>
-      <p>Accuracy uses public predictions for the 33 distinct matchups that actually happened. Each pair is scored on its first meeting. Byes are excluded.</p>
-      <div class="table-scroll"><table aria-label="Public prediction accuracy"><thead><tr><th scope="col">Rank</th><th scope="col">Predictor</th><th scope="col">Correct / picks</th><th scope="col">Accuracy</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">Isaac/Heart</th><td>1 / 1</td><td>100%</td></tr>
-<tr><td>2</td><th scope="row">Jdaddy</th><td>17 / 21</td><td>81%</td></tr>
-<tr><td>3</td><th scope="row">hols</th><td>18 / 24</td><td>75%</td></tr>
-<tr><td>4</td><th scope="row">FreeDubs</th><td>8 / 12</td><td>66.7%</td></tr>
-<tr><td>4</td><th scope="row">The Wizard</th><td>6 / 9</td><td>66.7%</td></tr>
-<tr><td>6</td><th scope="row">The Grinch</th><td>9 / 14</td><td>64.3%</td></tr>
-<tr><td>7</td><th scope="row">holidayHamZ</th><td>13 / 21</td><td>61.9%</td></tr>
-<tr><td>8</td><th scope="row">Lex</th><td>6 / 10</td><td>60%</td></tr>
-<tr><td>9</td><th scope="row">Zarek</th><td>11 / 19</td><td>57.9%</td></tr>
-<tr><td>10</td><th scope="row">RoKu</th><td>11 / 26</td><td>42.3%</td></tr>
-<tr><td>11</td><th scope="row">Trillium Fancyson</th><td>1 / 3</td><td>33.3%</td></tr>
-<tr><td>12</td><th scope="row">Aphne</th><td>1 / 13</td><td>7.7%</td></tr>
-<tr><td>13</td><th scope="row">KingJiggly</th><td>0 / 2</td><td>0%</td></tr>
+    <header class="hero result-hero"><div><h1>Skyhaven Event Results</h1><p>19 players · 37 completed sets</p></div><span class="badge">Tournament complete</span></header>
+    <section class="panel result-section" id="placements" aria-labelledby="placement-title">
+      <h2 id="placement-title">Tournament placements</h2>
+      <div class="winner-banner"><span>Tournament champion</span><strong>FreeDubs</strong></div>
+      <div class="table-scroll"><table aria-label="Top eight tournament finishers"><thead><tr><th scope="col">Place</th><th scope="col">Player</th></tr></thead><tbody>
+      <tr><td>1st</td><th scope="row">FreeDubs</th></tr>
+<tr><td>2nd</td><th scope="row">ÆON</th></tr>
+<tr><td>3rd</td><th scope="row">F Rank</th></tr>
+<tr><td>4th</td><th scope="row">Russian Jesus</th></tr>
+<tr><td>Tied 5th</td><th scope="row">holidayHamZ</th></tr>
+<tr><td>Tied 5th</td><th scope="row">Isaac/Heart</th></tr>
+<tr><td>Tied 7th</td><th scope="row">The Wizard</th></tr>
+<tr><td>Tied 7th</td><th scope="row">Trillium Fancyson</th></tr>
       </tbody></table></div>
+      <p class="method">Players eliminated in the same double-elimination round share a place.</p>
     </section>
-    <details class="panel result-section"><summary>See all 37 match results</summary><div class="table-scroll"><table aria-label="Completed match results"><thead><tr><th scope="col">Match</th><th scope="col">Players</th><th scope="col">Winner</th></tr></thead><tbody>
-<tr><td>W1-2</td><td>RoKu vs holidayHamZ</td><th scope="row">holidayHamZ</th></tr>
-<tr><td>W1-10</td><td>Jdaddy vs HAPPY Holidays!!! HAHAH</td><th scope="row">Jdaddy</th></tr>
-<tr><td>W1-14</td><td>Divinity vs Lex</td><th scope="row">Divinity</th></tr>
-<tr><td>W2-1</td><td>Isaac/Heart vs holidayHamZ</td><th scope="row">Isaac/Heart</th></tr>
-<tr><td>W2-2</td><td>The Grinch vs KingJiggly</td><th scope="row">KingJiggly</th></tr>
-<tr><td>W2-3</td><td>The Wizard vs Zarek</td><th scope="row">Zarek</th></tr>
-<tr><td>W2-4</td><td>F Rank vs Aphne</td><th scope="row">F Rank</th></tr>
-<tr><td>W2-5</td><td>FreeDubs vs Jdaddy</td><th scope="row">FreeDubs</th></tr>
-<tr><td>W2-6</td><td>Trillium Fancyson vs Bragmuffin</td><th scope="row">Trillium Fancyson</th></tr>
-<tr><td>W2-7</td><td>Russian Jesus vs Divinity</td><th scope="row">Russian Jesus</th></tr>
-<tr><td>W2-8</td><td>hols vs ÆON</td><th scope="row">ÆON</th></tr>
-<tr><td>W3-1</td><td>Isaac/Heart vs KingJiggly</td><th scope="row">Isaac/Heart</th></tr>
-<tr><td>W3-2</td><td>Zarek vs F Rank</td><th scope="row">F Rank</th></tr>
-<tr><td>W3-3</td><td>FreeDubs vs Trillium Fancyson</td><th scope="row">FreeDubs</th></tr>
-<tr><td>W3-4</td><td>Russian Jesus vs ÆON</td><th scope="row">ÆON</th></tr>
-<tr><td>W4-1</td><td>Isaac/Heart vs F Rank</td><th scope="row">F Rank</th></tr>
-<tr><td>W4-2</td><td>FreeDubs vs ÆON</td><th scope="row">ÆON</th></tr>
-<tr><td>W5-1</td><td>F Rank vs ÆON</td><th scope="row">ÆON</th></tr>
-<tr><td>L2-1</td><td>RoKu vs The Grinch</td><th scope="row">RoKu</th></tr>
-<tr><td>L2-5</td><td>HAPPY Holidays!!! HAHAH vs Bragmuffin</td><th scope="row">HAPPY Holidays!!! HAHAH</th></tr>
-<tr><td>L2-7</td><td>Lex vs hols</td><th scope="row">hols</th></tr>
-<tr><td>L3-1</td><td>RoKu vs holidayHamZ</td><th scope="row">holidayHamZ</th></tr>
-<tr><td>L3-2</td><td>Aphne vs The Wizard</td><th scope="row">The Wizard</th></tr>
-<tr><td>L3-3</td><td>HAPPY Holidays!!! HAHAH vs Jdaddy</td><th scope="row">HAPPY Holidays!!! HAHAH</th></tr>
-<tr><td>L3-4</td><td>hols vs Divinity</td><th scope="row">Divinity</th></tr>
-<tr><td>L4-1</td><td>holidayHamZ vs Zarek</td><th scope="row">holidayHamZ</th></tr>
-<tr><td>L4-2</td><td>The Wizard vs KingJiggly</td><th scope="row">The Wizard</th></tr>
-<tr><td>L4-3</td><td>HAPPY Holidays!!! HAHAH vs Russian Jesus</td><th scope="row">Russian Jesus</th></tr>
-<tr><td>L4-4</td><td>Divinity vs Trillium Fancyson</td><th scope="row">Trillium Fancyson</th></tr>
-<tr><td>L5-1</td><td>holidayHamZ vs The Wizard</td><th scope="row">holidayHamZ</th></tr>
-<tr><td>L5-2</td><td>Russian Jesus vs Trillium Fancyson</td><th scope="row">Russian Jesus</th></tr>
-<tr><td>L6-1</td><td>holidayHamZ vs FreeDubs</td><th scope="row">FreeDubs</th></tr>
-<tr><td>L6-2</td><td>Russian Jesus vs Isaac/Heart</td><th scope="row">Russian Jesus</th></tr>
-<tr><td>L7-1</td><td>FreeDubs vs Russian Jesus</td><th scope="row">FreeDubs</th></tr>
-<tr><td>L8-1</td><td>FreeDubs vs F Rank</td><th scope="row">FreeDubs</th></tr>
-<tr><td>F1-1</td><td>ÆON vs FreeDubs</td><th scope="row">FreeDubs</th></tr>
-<tr><td>F2-1</td><td>ÆON vs FreeDubs</td><th scope="row">FreeDubs</th></tr>
-    </tbody></table></div></details>
-    <footer class="actions"><a href="tournament-desk.html#run">Tournament control room</a></footer>
+    <section class="result-section two-col" aria-label="Tournament highlights">
+      <article class="panel"><h2>Biggest upset</h2><strong class="highlight-title">KingJiggly over The Grinch</strong><p>6 of 7 public picks backed the other player. This was the strongest vote against a winner among matchups with at least 3 public picks.</p></article>
+      <article class="panel"><h2>Hottest set</h2><strong class="highlight-title">Russian Jesus vs Isaac/Heart</strong><p>Russian Jesus won. Public picks split 5–5, the tightest split among the 5 matchups tied for most public picks (10 each).</p></article>
+    </section>
+    <section class="panel result-section" id="predictions" aria-labelledby="prediction-title">
+      <h2 id="prediction-title">Prediction podiums</h2>
+      <div class="two-col">
+        <div><h3>Highest accuracy · at least 10 picks</h3><div class="table-scroll"><table aria-label="Highest accuracy with at least 10 picks"><thead><tr><th scope="col">Place</th><th scope="col">Predictor</th><th scope="col">Correct / picks</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><td>1st</td><th scope="row">Jdaddy</th><td>17 / 21</td><td>81%</td></tr>
+<tr><td>2nd</td><th scope="row">hols</th><td>18 / 24</td><td>75%</td></tr>
+<tr><td>3rd</td><th scope="row">FreeDubs</th><td>8 / 12</td><td>66.7%</td></tr></tbody></table></div></div>
+        <div><h3>Most correct picks</h3><div class="table-scroll"><table aria-label="Most correct picks"><thead><tr><th scope="col">Place</th><th scope="col">Predictor</th><th scope="col">Correct / picks</th><th scope="col">Accuracy</th></tr></thead><tbody><tr><td>1st</td><th scope="row">hols</th><td>18 / 24</td><td>75%</td></tr>
+<tr><td>2nd</td><th scope="row">Jdaddy</th><td>17 / 21</td><td>81%</td></tr>
+<tr><td>3rd</td><th scope="row">holidayHamZ</th><td>13 / 21</td><td>61.9%</td></tr></tbody></table></div></div>
+      </div>
+      <p class="method">The podiums score public predictions for the 33 distinct matchups played. Each pair is scored on its first meeting, and byes are excluded.</p>
+    </section>
+    <section class="panel result-section" id="sets" aria-labelledby="set-title">
+      <h2 id="set-title">Match results and who picked whom</h2>
+      <div class="match-grid"><article class="match result-card"><div class="result-head"><h3>RoKu vs holidayHamZ</h3><span class="badge">W1-2</span></div><p class="match-winner">Winner · holidayHamZ</p><dl class="pick-lines"><dt>Picked RoKu (1)</dt><dd>Lex</dd><dt>Picked holidayHamZ (1)</dt><dd>hols</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Jdaddy vs HAPPY Holidays!!! HAHAH</h3><span class="badge">W1-10</span></div><p class="match-winner">Winner · Jdaddy</p><dl class="pick-lines"><dt>Picked Jdaddy (1)</dt><dd>hols</dd><dt>Picked HAPPY Holidays!!! HAHAH (0)</dt><dd>No public picks</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Divinity vs Lex</h3><span class="badge">W1-14</span></div><p class="match-winner">Winner · Divinity</p><dl class="pick-lines"><dt>Picked Divinity (1)</dt><dd>hols</dd><dt>Picked Lex (0)</dt><dd>No public picks</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Isaac/Heart vs holidayHamZ</h3><span class="badge">W2-1</span></div><p class="match-winner">Winner · Isaac/Heart</p><dl class="pick-lines"><dt>Picked Isaac/Heart (3)</dt><dd>hols, Lex, RoKu</dd><dt>Picked holidayHamZ (0)</dt><dd>No public picks</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>The Grinch vs KingJiggly</h3><span class="badge">W2-2</span></div><p class="match-winner">Winner · KingJiggly</p><dl class="pick-lines"><dt>Picked The Grinch (6)</dt><dd>Aphne, FreeDubs, holidayHamZ, Jdaddy, RoKu, The Wizard</dd><dt>Picked KingJiggly (1)</dt><dd>Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>The Wizard vs Zarek</h3><span class="badge">W2-3</span></div><p class="match-winner">Winner · Zarek</p><dl class="pick-lines"><dt>Picked The Wizard (1)</dt><dd>hols</dd><dt>Picked Zarek (2)</dt><dd>Jdaddy, RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>F Rank vs Aphne</h3><span class="badge">W2-4</span></div><p class="match-winner">Winner · F Rank</p><dl class="pick-lines"><dt>Picked F Rank (7)</dt><dd>FreeDubs, hols, Jdaddy, Lex, The Grinch, The Wizard, Zarek</dd><dt>Picked Aphne (2)</dt><dd>holidayHamZ, RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>FreeDubs vs Jdaddy</h3><span class="badge">W2-5</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked FreeDubs (2)</dt><dd>holidayHamZ, hols</dd><dt>Picked Jdaddy (1)</dt><dd>RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Trillium Fancyson vs Bragmuffin</h3><span class="badge">W2-6</span></div><p class="match-winner">Winner · Trillium Fancyson</p><dl class="pick-lines"><dt>Picked Trillium Fancyson (4)</dt><dd>Aphne, holidayHamZ, hols, RoKu</dd><dt>Picked Bragmuffin (5)</dt><dd>FreeDubs, Jdaddy, Lex, The Grinch, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Russian Jesus vs Divinity</h3><span class="badge">W2-7</span></div><p class="match-winner">Winner · Russian Jesus</p><dl class="pick-lines"><dt>Picked Russian Jesus (4)</dt><dd>FreeDubs, holidayHamZ, Jdaddy, Zarek</dd><dt>Picked Divinity (3)</dt><dd>Aphne, RoKu, The Grinch</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>hols vs ÆON</h3><span class="badge">W2-8</span></div><p class="match-winner">Winner · ÆON</p><dl class="pick-lines"><dt>Picked hols (2)</dt><dd>holidayHamZ, RoKu</dd><dt>Picked ÆON (2)</dt><dd>Jdaddy, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Isaac/Heart vs KingJiggly</h3><span class="badge">W3-1</span></div><p class="match-winner">Winner · Isaac/Heart</p><dl class="pick-lines"><dt>Picked Isaac/Heart (8)</dt><dd>FreeDubs, holidayHamZ, hols, Jdaddy, Lex, The Grinch, The Wizard, Zarek</dd><dt>Picked KingJiggly (2)</dt><dd>Aphne, RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Zarek vs F Rank</h3><span class="badge">W3-2</span></div><p class="match-winner">Winner · F Rank</p><dl class="pick-lines"><dt>Picked Zarek (1)</dt><dd>RoKu</dd><dt>Picked F Rank (4)</dt><dd>holidayHamZ, hols, Jdaddy, Lex</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>FreeDubs vs Trillium Fancyson</h3><span class="badge">W3-3</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked FreeDubs (6)</dt><dd>holidayHamZ, hols, Jdaddy, The Grinch, The Wizard, Zarek</dd><dt>Picked Trillium Fancyson (2)</dt><dd>Aphne, RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Russian Jesus vs ÆON</h3><span class="badge">W3-4</span></div><p class="match-winner">Winner · ÆON</p><dl class="pick-lines"><dt>Picked Russian Jesus (3)</dt><dd>holidayHamZ, RoKu, Zarek</dd><dt>Picked ÆON (2)</dt><dd>hols, Jdaddy</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Isaac/Heart vs F Rank</h3><span class="badge">W4-1</span></div><p class="match-winner">Winner · F Rank</p><dl class="pick-lines"><dt>Picked Isaac/Heart (4)</dt><dd>Aphne, FreeDubs, The Grinch, The Wizard</dd><dt>Picked F Rank (6)</dt><dd>holidayHamZ, hols, Jdaddy, Lex, RoKu, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>FreeDubs vs ÆON</h3><span class="badge">W4-2</span></div><p class="match-winner">Winner · ÆON</p><dl class="pick-lines"><dt>Picked FreeDubs (3)</dt><dd>holidayHamZ, RoKu, Zarek</dd><dt>Picked ÆON (2)</dt><dd>hols, Jdaddy</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>F Rank vs ÆON</h3><span class="badge">W5-1</span></div><p class="match-winner">Winner · ÆON</p><dl class="pick-lines"><dt>Picked F Rank (3)</dt><dd>Lex, RoKu, Zarek</dd><dt>Picked ÆON (3)</dt><dd>holidayHamZ, hols, Jdaddy</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>RoKu vs The Grinch</h3><span class="badge">L2-1</span></div><p class="match-winner">Winner · RoKu</p><dl class="pick-lines"><dt>Picked RoKu (0)</dt><dd>No public picks</dd><dt>Picked The Grinch (1)</dt><dd>hols</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>HAPPY Holidays!!! HAHAH vs Bragmuffin</h3><span class="badge">L2-5</span></div><p class="match-winner">Winner · HAPPY Holidays!!! HAHAH</p><dl class="pick-lines"><dt>Picked HAPPY Holidays!!! HAHAH (0)</dt><dd>No public picks</dd><dt>Picked Bragmuffin (1)</dt><dd>hols</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Lex vs hols</h3><span class="badge">L2-7</span></div><p class="match-winner">Winner · hols</p><dl class="pick-lines"><dt>Picked Lex (0)</dt><dd>No public picks</dd><dt>Picked hols (0)</dt><dd>No public picks</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>RoKu vs holidayHamZ</h3><span class="badge">L3-1</span></div><p class="match-winner">Winner · holidayHamZ</p><dl class="pick-lines"><dt>Picked RoKu (1)</dt><dd>Lex</dd><dt>Picked holidayHamZ (1)</dt><dd>hols</dd></dl><p class="meta">Rematch · public picks carry over from the first meeting.</p></article>
+<article class="match result-card"><div class="result-head"><h3>Aphne vs The Wizard</h3><span class="badge">L3-2</span></div><p class="match-winner">Winner · The Wizard</p><dl class="pick-lines"><dt>Picked Aphne (3)</dt><dd>holidayHamZ, RoKu, Trillium Fancyson</dd><dt>Picked The Wizard (4)</dt><dd>FreeDubs, Jdaddy, The Grinch, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>HAPPY Holidays!!! HAHAH vs Jdaddy</h3><span class="badge">L3-3</span></div><p class="match-winner">Winner · HAPPY Holidays!!! HAHAH</p><dl class="pick-lines"><dt>Picked HAPPY Holidays!!! HAHAH (0)</dt><dd>No public picks</dd><dt>Picked Jdaddy (1)</dt><dd>hols</dd></dl><p class="meta">Rematch · public picks carry over from the first meeting.</p></article>
+<article class="match result-card"><div class="result-head"><h3>hols vs Divinity</h3><span class="badge">L3-4</span></div><p class="match-winner">Winner · Divinity</p><dl class="pick-lines"><dt>Picked hols (5)</dt><dd>Aphne, FreeDubs, Jdaddy, RoKu, Zarek</dd><dt>Picked Divinity (2)</dt><dd>holidayHamZ, The Grinch</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>holidayHamZ vs Zarek</h3><span class="badge">L4-1</span></div><p class="match-winner">Winner · holidayHamZ</p><dl class="pick-lines"><dt>Picked holidayHamZ (1)</dt><dd>RoKu</dd><dt>Picked Zarek (1)</dt><dd>Lex</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>The Wizard vs KingJiggly</h3><span class="badge">L4-2</span></div><p class="match-winner">Winner · The Wizard</p><dl class="pick-lines"><dt>Picked The Wizard (5)</dt><dd>FreeDubs, holidayHamZ, hols, Jdaddy, The Grinch</dd><dt>Picked KingJiggly (3)</dt><dd>Aphne, RoKu, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>HAPPY Holidays!!! HAHAH vs Russian Jesus</h3><span class="badge">L4-3</span></div><p class="match-winner">Winner · Russian Jesus</p><dl class="pick-lines"><dt>Picked HAPPY Holidays!!! HAHAH (1)</dt><dd>hols</dd><dt>Picked Russian Jesus (0)</dt><dd>No public picks</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Divinity vs Trillium Fancyson</h3><span class="badge">L4-4</span></div><p class="match-winner">Winner · Trillium Fancyson</p><dl class="pick-lines"><dt>Picked Divinity (3)</dt><dd>Aphne, holidayHamZ, RoKu</dd><dt>Picked Trillium Fancyson (5)</dt><dd>FreeDubs, Jdaddy, Lex, The Grinch, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>holidayHamZ vs The Wizard</h3><span class="badge">L5-1</span></div><p class="match-winner">Winner · holidayHamZ</p><dl class="pick-lines"><dt>Picked holidayHamZ (1)</dt><dd>RoKu</dd><dt>Picked The Wizard (1)</dt><dd>hols</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Russian Jesus vs Trillium Fancyson</h3><span class="badge">L5-2</span></div><p class="match-winner">Winner · Russian Jesus</p><dl class="pick-lines"><dt>Picked Russian Jesus (7)</dt><dd>FreeDubs, holidayHamZ, hols, Jdaddy, RoKu, The Wizard, Zarek</dd><dt>Picked Trillium Fancyson (3)</dt><dd>Aphne, KingJiggly, The Grinch</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>holidayHamZ vs FreeDubs</h3><span class="badge">L6-1</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked holidayHamZ (0)</dt><dd>No public picks</dd><dt>Picked FreeDubs (2)</dt><dd>hols, RoKu</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>Russian Jesus vs Isaac/Heart</h3><span class="badge">L6-2</span></div><p class="match-winner">Winner · Russian Jesus</p><dl class="pick-lines"><dt>Picked Russian Jesus (5)</dt><dd>FreeDubs, holidayHamZ, Jdaddy, RoKu, Trillium Fancyson</dd><dt>Picked Isaac/Heart (5)</dt><dd>Aphne, KingJiggly, The Grinch, The Wizard, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>FreeDubs vs Russian Jesus</h3><span class="badge">L7-1</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked FreeDubs (7)</dt><dd>hols, Isaac/Heart, Jdaddy, RoKu, The Grinch, The Wizard, Zarek</dd><dt>Picked Russian Jesus (3)</dt><dd>Aphne, holidayHamZ, Trillium Fancyson</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>FreeDubs vs F Rank</h3><span class="badge">L8-1</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked FreeDubs (4)</dt><dd>holidayHamZ, RoKu, The Grinch, The Wizard</dd><dt>Picked F Rank (4)</dt><dd>Aphne, hols, Jdaddy, Zarek</dd></dl></article>
+<article class="match result-card"><div class="result-head"><h3>ÆON vs FreeDubs</h3><span class="badge">F1-1</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked ÆON (2)</dt><dd>hols, Jdaddy</dd><dt>Picked FreeDubs (3)</dt><dd>holidayHamZ, RoKu, Zarek</dd></dl><p class="meta">Rematch · public picks carry over from the first meeting.</p></article>
+<article class="match result-card"><div class="result-head"><h3>ÆON vs FreeDubs</h3><span class="badge">F2-1</span></div><p class="match-winner">Winner · FreeDubs</p><dl class="pick-lines"><dt>Picked ÆON (2)</dt><dd>hols, Jdaddy</dd><dt>Picked FreeDubs (3)</dt><dd>holidayHamZ, RoKu, Zarek</dd></dl><p class="meta">Rematch · public picks carry over from the first meeting.</p></article></div>
+    </section>
   </main>
 </body>
 </html>
